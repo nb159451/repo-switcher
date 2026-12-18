@@ -32,6 +32,11 @@
         "category": "Repo Switcher"
       },
       {
+        "command": "repoSwitcher.chooseRoot",
+        "title": "Choose Repository Root",
+        "category": "Repo Switcher"
+      },
+      {
         "command": "repoSwitcher.refresh",
         "title": "Rescan Repositories",
         "category": "Repo Switcher"

@@ -137,6 +137,34 @@ async function showPicker() {
   picker.onDidHide(() => picker.dispose());
 }
 
+async function chooseRoot() {
+  const folders = await vscode.window.showOpenDialog({
+    canSelectFiles: false,
+    canSelectFolders: true,
+    canSelectMany: false,
+    defaultUri: vscode.Uri.file(settings().root),
+    openLabel: 'Select Repository Root',
+    title: 'Choose Repository Root',
+  });
+  if (!folders?.length) return;
+
+  const root = folders[0].fsPath;
+  try {
+    await vscode.workspace
+      .getConfiguration('repoSwitcher')
+      .update('root', root, vscode.ConfigurationTarget.Global);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    vscode.window.showErrorMessage(`Repo Switcher: Could not update root folder. ${message}`);
+    return;
+  }
+
+  const { repos } = await getRepos(true);
+  vscode.window.showInformationMessage(
+    `Repo Switcher: Root set to ${root}. ${repos.length} repositories found.`,
+  );
+}
+
 function activate(context) {
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 10000);
   status.command = 'repoSwitcher.switch';
@@ -151,6 +179,7 @@ function activate(context) {
   context.subscriptions.push(
     status,
     vscode.commands.registerCommand('repoSwitcher.switch', showPicker),
+    vscode.commands.registerCommand('repoSwitcher.chooseRoot', chooseRoot),
     vscode.commands.registerCommand('repoSwitcher.refresh', async () => {
       const { repos } = await getRepos(true);
       vscode.window.showInformationMessage(`Repo Switcher: ${repos.length} repositories found.`);
