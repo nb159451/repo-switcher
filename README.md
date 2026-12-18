@@ -18,6 +18,7 @@ Repo Switcher searches a root folder (default `~/repos`) for git repositories an
 | Command | Default shortcut |
 | --- | --- |
 | `Repo Switcher: Switch Repository` | `Ctrl+Alt+R` |
+| `Repo Switcher: Choose Repository Root` | – |
 | `Repo Switcher: Rescan Repositories` | – |
 
 ## Settings
